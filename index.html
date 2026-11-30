@@ -1,0 +1,572 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="RAPTUN — Générateur de rap tunisien et algérien.">
+<title>RAPTUN — Rap tunisien & algérien</title>
+<style>
+:root{--red:#f12632;--red2:#a90d19;--bg:#08080a;--panel:#151518;--panel2:#202024;--line:#34343a;--muted:#aaa7ad;--white:#f7f5f6;--gold:#f4c95d}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3a0b10 0,#111014 38%,#08080a 75%);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{width:100%;max-width:430px;min-height:100vh;margin:0 auto;padding:12px 13px 28px;overflow:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 1px 12px}
+.brand-mini{font-weight:1000;letter-spacing:2px;font-size:22px;color:#fff;text-shadow:0 2px #000}
+.brand-mini span{color:var(--red)}
+.top-right{display:flex;align-items:center;gap:7px}
+.pro-badge{border:1px solid #8a6a23;color:var(--gold);background:#2a2110;border-radius:30px;padding:7px 10px;font-weight:900;font-size:11px}
+.lang-select{max-width:116px;background:#1b1b20;color:#fff;border:1px solid #444;border-radius:9px;padding:8px 6px;font-size:12px}
+.cover{position:relative;min-height:188px;border:1px solid #5b171e;border-radius:15px;overflow:hidden;background:linear-gradient(135deg,#1c090c,#09090b 53%,#26090d);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px #0009}
+.cover:before,.cover:after{content:"";position:absolute;width:150%;height:1px;background:#a8242c;opacity:.28;transform:rotate(-24deg);left:-20%;top:26%}
+.cover:after{top:76%;transform:rotate(24deg)}
+.flags{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;opacity:.28;font-size:82px;filter:saturate(1.2)}
+.flag{width:50%;text-align:center}
+.cover-center{position:relative;text-align:center;z-index:1;padding:14px 4px}
+.logo{font-size:clamp(48px,15vw,69px);font-weight:1000;letter-spacing:-3px;line-height:.9;color:#f32632;text-shadow:2px 3px 0 #65080f,4px 6px 0 #280307,0 0 22px #f126324d;transform:skew(-5deg)}
+.logo small{display:block;font-size:11px;letter-spacing:4px;color:#f0d9da;margin-top:12px;text-shadow:none;transform:skew(5deg)}
+.ad{border:1px dashed #51434a;background:#111114;color:#a7a0a5;border-radius:9px;min-height:55px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;letter-spacing:1px;margin:12px 0;padding:8px}
+.ad ins{display:block;width:100%}
+.panel{margin-top:13px;padding:15px;border-radius:14px;background:linear-gradient(145deg,#19191d,#111114);border:1px solid #303036;box-shadow:0 12px 26px #0005}
+.label{display:block;font-size:12px;font-weight:900;letter-spacing:1.3px;color:#f2a0a5;margin:2px 0 9px}
+.topic{width:100%;min-height:68px;resize:vertical;background:#242429;color:#fff;border:1px solid #4a3439;border-radius:10px;padding:13px;outline:none;font-size:15px}
+.topic:focus{border-color:var(--red);box-shadow:0 0 0 3px #f1263220}
+.topic::placeholder{color:#969198}
+.section{margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice{background:#202025;color:#eee;border:1px solid #3b3b42;border-radius:10px;min-height:46px;padding:10px 6px;font-size:13px;font-weight:800}
+.choice.active{background:#311519;border:1.5px solid var(--red);box-shadow:inset 0 0 0 1px #f1263222}
+.generate{width:100%;border:0;border-radius:11px;padding:15px 12px;margin-top:19px;background:linear-gradient(110deg,#ff303b,#c90e1c);color:white;font-size:17px;font-weight:1000;box-shadow:0 8px 20px #e3192833}
+.generate:active,.btn:active{transform:scale(.99)}
+.status{font-size:12px;color:#f0a4a8;min-height:18px;margin:8px 1px 0;line-height:1.5}
+.reward{width:100%;border:1px solid #8d6c2c;background:#28200f;color:#ffdf8a;border-radius:10px;padding:11px 8px;font-size:12px;font-weight:900;margin-top:9px}
+.result{display:none}
+.result.show{display:block}
+.lyrics{white-space:pre-wrap;line-height:1.9;font-size:15px;background:#0c0c0f;border:1px solid #35353b;border-radius:10px;padding:14px;min-height:150px;overflow-wrap:anywhere}
+.translations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
+.trans-btn{background:#222227;color:#eee;border:1px solid #44444a;border-radius:9px;padding:11px 5px;font-size:12px;font-weight:800}
+.trans-btn.active{border:1.5px solid var(--red);background:#321519}
+.secondary{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;background:#25252a;color:#fff;border:1px solid #494950;border-radius:9px;padding:11px 5px;font-size:12px;font-weight:800}
+.btn.gold{border-color:#876a2c;color:#ffe09a;background:#2c2413}
+.plan{margin-top:13px;padding:14px;border:1px solid #3d3430;border-radius:12px;background:#171518}
+.plan h3{margin:0 0 8px;color:#f4c5c7;font-size:15px}
+.plan p{font-size:12px;color:#c4bec3;line-height:1.6;margin:6px 0}
+.plan .price{font-size:23px;font-weight:1000;color:#ffd979}
+.footer{text-align:center;color:#77727a;font-size:10px;letter-spacing:1.5px;padding:20px 0 0}
+.hidden{display:none!important}
+[dir=rtl] .label,[dir=rtl] .status,[dir=rtl] .plan{text-align:right}
+@media(min-width:431px){body{padding:12px 0}.app{border-left:1px solid #201c20;border-right:1px solid #201c20;box-shadow:0 0 55px #0008}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand-mini">RAP<span>TUN</span></div>
+    <div class="top-right">
+      <span class="pro-badge">PRO 👑</span>
+      <select id="uiLang" class="lang-select" aria-label="Interface language">
+        <option value="fr">🇫🇷 Français</option>
+        <option value="ar">🇹🇳 العربية</option>
+        <option value="en">🇬🇧 English</option>
+      </select>
+    </div>
+  </header>
+
+  <section class="cover" aria-label="RAPTUN">
+    <div class="flags"><div class="flag">🇹🇳</div><div class="flag">🇩🇿</div></div>
+    <div class="cover-center"><div class="logo">RAPTUN<small>TUNISIE × ALGÉRIE · RAP CULTURE</small></div></div>
+  </section>
+
+  <div id="ad-top" class="ad">ESPACE PUBLICITAIRE · AD TOP</div>
+
+  <main class="panel">
+    <label class="label" id="topicLabel" for="topic">ÉCRIS TON SUJET</label>
+    <input id="topic" class="topic" maxlength="80" placeholder="Ex. la hûma, ma mère, l'exil, les amis..." autocomplete="off">
+
+    <div class="section">
+      <div class="label" id="dialectLabel">CHOISIS TA DIALECTE</div>
+      <div class="grid" id="dialects">
+        <button class="choice active" data-value="tn">🇹🇳 Tunisien</button>
+        <button class="choice" data-value="dz">🇩🇿 Algérien</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label" id="styleLabel">TYPE DE RAP</div>
+      <div class="grid" id="styles">
+        <button class="choice active" data-value="sad">🖤 Rap triste</button>
+        <button class="choice" data-value="fast">⚡ Rap rapide</button>
+        <button class="choice" data-value="drill">⛓ Drill</button>
+        <button class="choice" data-value="trap">🔥 Trap</button>
+      </div>
+    </div>
+
+    <button class="generate" id="generate">✦ GÉNÉRER MON RAP</button>
+    <div id="generateStatus" class="status" role="status"></div>
+
+    <div id="ad-middle" class="ad">ESPACE PUBLICITAIRE · AD MIDDLE</div>
+
+    <button id="reward" class="reward">▶ REGARDER UNE PUB POUR GAGNER +1 GÉNÉRATION</button>
+    <div id="rewardStatus" class="status"></div>
+  </main>
+
+  <section class="panel result" id="result">
+    <div class="label" id="resultLabel">TES 8 LIGNES</div>
+    <div class="lyrics" id="originalLyrics"></div>
+    <div class="section">
+      <div class="label" id="translateLabel">TRADUIRE LES PAROLES</div>
+      <div class="translations">
+        <button class="trans-btn active" data-lang="tn">🇹🇳 Tunisien</button>
+        <button class="trans-btn" data-lang="ar">🇸🇦 العربية الفصحى</button>
+        <button class="trans-btn" data-lang="fr">🇫🇷 Français</button>
+        <button class="trans-btn" data-lang="en">🇬🇧 English</button>
+      </div>
+      <div class="lyrics" id="translatedLyrics" style="margin-top:10px"></div>
+      <div id="translationStatus" class="status"></div>
+      <div class="secondary">
+        <button class="btn" id="copy">⧉ COPIER</button>
+        <button class="btn" id="pdf">↓ PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="plan">
+    <h3 id="planTitle">👑 RAPTUN PRO</h3>
+    <p id="freePlan">GRATUIT : 3 générations par jour · Publicités · Signature RAPTUN.</p>
+    <p><span class="price">5 DT / mois</span><br><span id="proPlan">PRO : générations illimitées · Sans publicité · Export PDF · Badge PRO.</span></p>
+    <button class="btn gold" id="proButton">ACTIVER PRO</button>
+    <div id="proStatus" class="status"></div>
+  </section>
+
+  <footer class="footer" id="footer">RAPTUN · TUNISIE × ALGÉRIE</footer>
+</div>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const today = () => new Date().toISOString().slice(0,10);
+const dailyKey = "raptun_daily_" + today();
+const bonusKey = "raptun_bonus_" + today();
+const proKey = "raptun_demo_pro";
+
+let dialect = "tn";
+let style = "sad";
+let uiLang = "fr";
+let original = "";
+let shownLyrics = "";
+let currentTranslation = "tn";
+let used = Number(localStorage.getItem(dailyKey) || 0);
+let bonus = Number(localStorage.getItem(bonusKey) || 0);
+let isPro = localStorage.getItem(proKey) === "yes";
+
+const UI = {
+fr:{
+topic:"ÉCRIS TON SUJET",
+placeholder:"Ex. la hûma, ma mère, l'exil, les amis...",
+dialect:"CHOISIS TA DIALECTE",
+style:"TYPE DE RAP",
+generate:"✦ GÉNÉRER MON RAP",
+result:"TES 8 LIGNES",
+translate:"TRADUIRE LES PAROLES",
+copy:"⧉ COPIER",pdf:"↓ PDF",
+free:"GRATUIT : 3 générations par jour · Publicités · Signature RAPTUN.",
+pro:"PRO : générations illimitées · Sans publicité · Export PDF · Badge PRO.",
+activate:"ACTIVER PRO",
+limit:"Tu as utilisé tes générations gratuites aujourd'hui.",
+working:"Création de tes 8 lignes...",
+empty:"Écris un sujet pour commencer.",
+copied:"Paroles copiées !",
+demo:"Démo : le paiement réel doit être connecté à un prestataire de paiement.",
+reward:"Démo publicitaire : +1 génération ajoutée.",
+rewardBtn:"▶ REGARDER UNE PUB POUR GAGNER +1 GÉNÉRATION",
+adTop:"ESPACE PUBLICITAIRE · AD TOP",
+adMid:"ESPACE PUBLICITAIRE · AD MIDDLE",
+signature:"RAPTUN · TUNISIE × ALGÉRIE"
+},
+ar:{
+topic:"اكتب الموضوع متاعك",
+placeholder:"مثال: الحومة، أمي، الغربة، الصحبة...",
+dialect:"اختار اللهجة",
+style:"نوع الراب",
+generate:"✦ ولّد الراب متاعي",
+result:"الراب متاعك · 8 أسطر",
+translate:"ترجم الكلمات",
+copy:"⧉ انسخ",pdf:"↓ PDF",
+free:"مجاني: 3 توليدات في اليوم · إعلانات · إمضاء RAPTUN.",
+pro:"PRO: توليدات بلا حدود · بلا إعلانات · تحميل PDF · شارة PRO.",
+activate:"فعّل PRO",
+limit:"استعملت التوليدات المجانية متاع اليوم.",
+working:"جاري تركيب 8 أسطر...",
+empty:"اكتب موضوع باش تبدأ.",
+copied:"تم نسخ الكلمات!",
+demo:"نسخة تجريبية: يلزم ربط الدفع بمزوّد دفع حقيقي.",
+reward:"إعلان تجريبي: زدنا لك توليدة واحدة.",
+rewardBtn:"▶ شاهد إعلان واربح +1 توليد",
+adTop:"مساحة إعلانية · فوق",
+adMid:"مساحة إعلانية · بين التوليد والنتيجة",
+signature:"RAPTUN · تونس × الجزائر"
+},
+en:{
+topic:"WRITE YOUR TOPIC",
+placeholder:"E.g. the neighborhood, my mother, exile, friendship...",
+dialect:"CHOOSE YOUR DIALECT",
+style:"RAP TYPE",
+generate:"✦ GENERATE MY RAP",
+result:"YOUR 8 LINES",
+translate:"TRANSLATE THE LYRICS",
+copy:"⧉ COPY",pdf:"↓ PDF",
+free:"FREE: 3 generations per day · Ads · RAPTUN signature.",
+pro:"PRO: Unlimited generations · No ads · PDF export · PRO badge.",
+activate:"ACTIVATE PRO",
+limit:"You have used today's free generations.",
+working:"Creating your 8 lines...",
+empty:"Enter a topic to get started.",
+copied:"Lyrics copied!",
+demo:"Demo: real payments must be connected to a payment provider.",
+reward:"Ad demo: +1 generation added.",
+rewardBtn:"▶ WATCH AN AD TO EARN +1 GENERATION",
+adTop:"AD SPACE · TOP",
+adMid:"AD SPACE · MIDDLE",
+signature:"RAPTUN · TUNISIA × ALGERIA"
+}
+};
+
+const packs = {
+tn:{
+sad:[
+t=>`في ${t} عشت حكايات ما تتنساش`,
+t=>`ضحكة قدّام الناس وقلبي ما ارتاحش`,
+t=>`نمشي وحدي والليل يسأل فيّا`,
+t=>`شنوة بقى من حلم كان يضوي فيّا؟`,
+t=>`صحاب تبدّلوا والوقت ورّاني`,
+t=>`حتى القريب ساعات ما فهمش معاني`,
+t=>`نكتب وجيعي فوق بيت ورا بيت`,
+t=>`ونقول غدوة نفيق ونلقى طريق جديد`
+],
+fast:[
+t=>`في ${t} نتحرّك، مخّي سابق خطوتي`,
+t=>`كلمة تجيب كلمة، والوزن في نبرتي`,
+t=>`ما نوقفش، نركّز، نعدّيها بالتكتيك`,
+t=>`نقلب الصفحة بسرعة، نبدّل كل الترتيب`,
+t=>`حلمي كبير، والوقت يجري قدّامي`,
+t=>`نشدّ في الثنية حتى كان الليل ظلامي`,
+t=>`سطر ورا سطر، نفس طويل وإصرار`,
+t=>`نطلع من الصفر ونخلّي صوتي يختار`
+],
+drill:[
+t=>`في ${t} واقف، عيني ديما للقدّام`,
+t=>`خطوتي محسوبة، ما نبيعش الكلام`,
+t=>`ليل المدينة شاهد على صبر السنين`,
+t=>`نحفر اسمي بالصوت بين الحيطان والطين`,
+t=>`ما نطيحش، حتى كان الطريق صعيب`,
+t=>`قلبي بارد، أما الحلم لهيب`,
+t=>`نحكي بالحق، ما نبدّلش المواقف`,
+t=>`RAPTUN في الصوت، والواقع هو الكاشف`
+],
+trap:[
+t=>`في ${t} نحلم والنجوم فوق راسي`,
+t=>`نبدّل الوجيعة بإيقاع وإحساسي`,
+t=>`ضوّ المدينة يلمع فوق الطريق`,
+t=>`نطلع لفوق وما ننساش الصديق`,
+t=>`نهار جديد، فرصة جديدة قدّامي`,
+t=>`نعيش اللحظة ونكتب أيامي`,
+t=>`من الحومة للصوت، الحكاية تدور`,
+t=>`نخلي الأثر حتى كي يغيب النور`
+]
+},
+dz:{
+sad:[
+t=>`في ${t} كبرت وحكاياتي ما تنساش`,
+t=>`نضحك قدّام الناس وقلبي ما ارتاحش`,
+t=>`نمشي وحدي والليل يسمع هدرتي`,
+t=>`وين راح الحلم اللي كان ينور دربي؟`,
+t=>`صحاب تبدلو والوقت بيّنلي`,
+t=>`حتى القريب مرات ما فهمنيش`,
+t=>`نكتب وجعي سطر ورا سطر`,
+t=>`ونقول غدوة نلقى باب يتفتح`
+],
+fast:[
+t=>`في ${t} نركض، فكري سابق خطوتي`,
+t=>`كلمة تجيب كلمة والوزن في نبرتي`,
+t=>`ما نحبسش، نركز ونبدل التكتيك`,
+t=>`نقلب الصفحة ونعاود الطريق`,
+t=>`حلمي كبير والوقت يجري قدامي`,
+t=>`نشّد في دربي حتى لو طال ظلامي`,
+t=>`سطر ورا سطر، عزيمة وإصرار`,
+t=>`نطلع من الصفر ونوصل للمشوار`
+],
+drill:[
+t=>`في ${t} واقف، عيني ديما للقدام`,
+t=>`خطوتي محسوبة، ما نبيعش الكلام`,
+t=>`ليل المدينة شاهد على سنين`,
+t=>`نكتب اسمي بالصوت فوق الحيطان`,
+t=>`ما نطيحش كي يضيق الطريق`,
+t=>`قلبي جامد والحلم حريق`,
+t=>`نهدر بالصح وما نبدل مواقفي`,
+t=>`RAPTUN في الصوت والواقع كاشف`
+],
+trap:[
+t=>`في ${t} نحلم والنجوم فوقيا`,
+t=>`نبدل الوجع بإيقاع وأغنية`,
+t=>`ضو المدينة يلمع في الطريق`,
+t=>`نطلع لفوق وما ننساش الرفيق`,
+t=>`نهار جديد وفرصة قدامي`,
+t=>`نعيش اللحظة ونكتب أيامي`,
+t=>`من الحومة للصوت الحكاية تدور`,
+t=>`نخلي الأثر حتى يغيب النور`
+]
+}
+};
+
+function translateOffline(text, lang) {
+ const lines = text.split("\n");
+ if (lang === "tn") return text;
+
+ const ar = {
+ "في الحومة عشت حكايات ما تتنساش":"في الحي عشت حكايات لا تُنسى",
+ "ضحكة قدّام الناس وقلبي ما ارتاحش":"أبتسم أمام الناس وقلبي لا يعرف الراحة",
+ "نمشي وحدي والليل يسأل فيّا":"أمشي وحيدًا والليل يسأل عني",
+ "شنوة بقى من حلم كان يضوي فيّا؟":"ماذا بقي من حلم كان ينير دربي؟",
+ "صحاب تبدّلوا والوقت ورّاني":"تغيّر الأصدقاء وكشف لي الزمن الحقيقة",
+ "حتى القريب ساعات ما فهمش معاني":"حتى القريب لا يفهمني أحيانًا",
+ "نكتب وجيعي فوق بيت ورا بيت":"أكتب ألمي بيتًا بعد بيت",
+ "ونقول غدوة نفيق ونلقى طريق جديد":"وأقول غدًا أستيقظ وأجد طريقًا جديدًا"
+ };
+
+ const fr = {
+ "في الحومة عشت حكايات ما تتنساش":"Dans le quartier, j'ai vécu des histoires inoubliables",
+ "ضحكة قدّام الناس وقلبي ما ارتاحش":"Un sourire devant les gens, mais mon cœur ne trouve pas la paix",
+ "نمشي وحدي والليل يسأل فيّا":"Je marche seul et la nuit m'interroge",
+ "صحاب تبدّلوا والوقت ورّاني":"Les amis ont changé, le temps m'a montré la vérité",
+ "نكتب وجيعي فوق بيت ورا بيت":"J'écris ma douleur, vers après vers",
+ "ونقول غدوة نفيق ونلقى طريق جديد":"Je me dis que demain, je trouverai une nouvelle route"
+ };
+
+ const en = {
+ "في الحومة عشت حكايات ما تتنساش":"In the neighborhood, I lived unforgettable stories",
+ "ضحكة قدّام الناس وقلبي ما ارتاحش":"A smile for the crowd, but my heart can't find peace",
+ "نمشي وحدي والليل يسأل فيّا":"I walk alone while the night asks about me",
+ "شنوة بقى من حلم كان يضوي فيّا؟":"What remains of the dream that used to light me?",
+ "صحاب تبدّلوا والوقت ورّاني":"Friends changed, and time showed me the truth",
+ "نكتب وجيعي فوق بيت ورا بيت":"I write my pain, line after line",
+ "ونقول غدوة نفيق ونلقى طريق جديد":"I tell myself tomorrow brings a brand-new road"
+ };
+
+ const map = lang === "ar" ? ar : lang === "fr" ? fr : en;
+ return lines.map(line => map[line] || line).join("\n");
+}
+
+function updateQuota() {
+ const max = isPro ? Infinity : 3 + bonus;
+ $("generateStatus").textContent = isPro
+  ? "PRO 👑 · Unlimited generations"
+  : Math.max(0,max-used) + " / " + max + " · generations left today";
+
+ $("proButton").classList.toggle("hidden",isPro);
+ $("ad-top").classList.toggle("hidden",isPro);
+ $("ad-middle").classList.toggle("hidden",isPro);
+ $("reward").classList.toggle("hidden",isPro);
+}
+
+function setChoice(container, callback) {
+ $(container).querySelectorAll(".choice").forEach(button => {
+  button.addEventListener("click",() => {
+   $(container).querySelectorAll(".choice").forEach(item => item.classList.remove("active"));
+   button.classList.add("active");
+   callback(button.dataset.value);
+  });
+ });
+}
+
+setChoice("dialects",value => dialect = value);
+setChoice("styles",value => style = value);
+
+function generate() {
+ const topic = $("topic").value.trim();
+
+ if (!topic) {
+  $("generateStatus").textContent = UI[uiLang].empty;
+  return;
+ }
+
+ if (!isPro && used >= 3 + bonus) {
+  $("generateStatus").textContent = UI[uiLang].limit;
+  return;
+ }
+
+ $("generateStatus").textContent = UI[uiLang].working;
+
+ const clean = topic.replace(/[<>]/g,"").slice(0,80);
+ const lines = packs[dialect][style].map(fn => fn(clean));
+
+ original = lines.join("\n");
+ shownLyrics = original;
+ currentTranslation = dialect;
+
+ if (!isPro) {
+  used++;
+  localStorage.setItem(dailyKey,String(used));
+ }
+
+ $("originalLyrics").textContent = original;
+ $("translatedLyrics").textContent = original;
+ $("result").classList.add("show");
+
+ document.querySelectorAll(".trans-btn").forEach(button => {
+  button.classList.toggle("active",button.dataset.lang === dialect);
+ });
+
+ $("translationStatus").textContent = "";
+ updateQuota();
+ $("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+$("generate").addEventListener("click",generate);
+
+document.querySelectorAll(".trans-btn").forEach(button => {
+ button.addEventListener("click",() => {
+  if (!original) return;
+
+  document.querySelectorAll(".trans-btn").forEach(item => item.classList.remove("active"));
+  button.classList.add("active");
+
+  currentTranslation = button.dataset.lang;
+  shownLyrics = translateOffline(original,currentTranslation);
+  $("translatedLyrics").textContent = shownLyrics;
+
+  $("translationStatus").textContent =
+   uiLang === "ar"
+    ? "ترجمة محلية تجريبية. بعض الأسطر قد لا تحافظ على القافية."
+    : uiLang === "fr"
+    ? "Traduction locale de démonstration : certaines rimes peuvent différer."
+    : "Offline demo translation: some rhymes may differ.";
+ });
+});
+
+$("reward").addEventListener("click",() => {
+ bonus++;
+ localStorage.setItem(bonusKey,String(bonus));
+ $("rewardStatus").textContent = UI[uiLang].reward;
+ updateQuota();
+});
+
+$("copy").addEventListener("click",async() => {
+ try {
+  await navigator.clipboard.writeText(shownLyrics);
+  $("translationStatus").textContent = UI[uiLang].copied;
+ } catch(error) {
+  $("translationStatus").textContent = shownLyrics;
+ }
+});
+
+function escapeHTML(value) {
+ return value.replace(/[&<>"']/g,char => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[char]);
+}
+
+$("pdf").addEventListener("click",() => {
+ const win = window.open("","_blank");
+
+ if (!win) {
+  window.print();
+  return;
+ }
+
+ win.document.write(
+  '<!doctype html><html><head><meta charset="utf-8"><title>RAPTUN Lyrics</title>' +
+  '<style>body{font:16px Arial;padding:35px;white-space:pre-wrap;line-height:2}h1{color:#d71928}</style>' +
+  '</head><body><h1>RAPTUN</h1>' +
+  escapeHTML(shownLyrics) +
+  '<p>RAPTUN · Tunisie × Algérie</p>' +
+  '<script>window.onload=()=>window.print()<\/script></body></html>'
+ );
+
+ win.document.close();
+});
+
+$("proButton").addEventListener("click",() => {
+ $("proStatus").textContent = UI[uiLang].demo + " 5 DT/mois";
+});
+
+function setLanguage(lang) {
+ uiLang = lang;
+ document.documentElement.lang = lang;
+ document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+ const t = UI[lang];
+
+ $("topicLabel").textContent = t.topic;
+ $("topic").placeholder = t.placeholder;
+ $("dialectLabel").textContent = t.dialect;
+ $("styleLabel").textContent = t.style;
+ $("generate").textContent = t.generate;
+ $("resultLabel").textContent = t.result;
+ $("translateLabel").textContent = t.translate;
+ $("copy").textContent = t.copy;
+ $("pdf").textContent = t.pdf;
+ $("freePlan").textContent = t.free;
+ $("proPlan").textContent = t.pro;
+ $("proButton").textContent = t.activate;
+ $("reward").textContent = t.rewardBtn;
+ $("ad-top").textContent = t.adTop;
+ $("ad-middle").textContent = t.adMid;
+ $("footer").textContent = t.signature;
+
+ const dialectLabels = lang === "ar"
+  ? ["🇹🇳 تونسي","🇩🇿 جزائري"]
+  : lang === "en"
+  ? ["🇹🇳 Tunisian","🇩🇿 Algerian"]
+  : ["🇹🇳 Tunisien","🇩🇿 Algérien"];
+
+ [...$("dialects").children].forEach((button,index) => {
+  button.textContent = dialectLabels[index];
+ });
+
+ const styleLabels = lang === "ar"
+  ? ["🖤 راب حزين","⚡ راب سريع","⛓ دريل","🔥 تراب"]
+  : lang === "en"
+  ? ["🖤 Sad rap","⚡ Fast rap","⛓ Drill","🔥 Trap"]
+  : ["🖤 Rap triste","⚡ Rap rapide","⛓ Drill","🔥 Trap"];
+
+ [...$("styles").children].forEach((button,index) => {
+  button.textContent = styleLabels[index];
+ });
+
+ const translationLabels = lang === "ar"
+  ? ["🇹🇳 تونسي","🇸🇦 العربية الفصحى","🇫🇷 الفرنسية","🇬🇧 الإنجليزية"]
+  : lang === "en"
+  ? ["🇹🇳 Tunisian","🇸🇦 Standard Arabic","🇫🇷 French","🇬🇧 English"]
+  : ["🇹🇳 Tunisien","🇸🇦 Arabe standard","🇫🇷 Français","🇬🇧 English"];
+
+ document.querySelectorAll(".trans-btn").forEach((button,index) => {
+  button.textContent = translationLabels[index];
+ });
+
+ $("planTitle").textContent = lang === "ar"
+  ? "👑 خطط RAPTUN"
+  : lang === "en"
+  ? "👑 RAPTUN PLANS"
+  : "👑 RAPTUN PRO";
+
+ updateQuota();
+}
+
+$("uiLang").addEventListener("change",event => {
+ setLanguage(event.target.value);
+});
+
+setLanguage("fr");
+</script>
+</body>
+</html>
